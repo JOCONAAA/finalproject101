@@ -8,5 +8,4 @@ about:
       href: https://github.com
 ---
 
-Please click **"About"** in the top navigation bar to view detailed member introductions!
----
+## Please click **"About"** in the top navigation bar to view detailed member introductions!
