@@ -168,7 +168,7 @@ full_grid <- station_meta %>%
   unnest(hour)
 
 # ==========================================
-# 6. 合併資料、建立防洩漏 Lag 特徵、排除巴威颱風停駛時段
+# 6. 合併資料、建立防洩漏 Lag 特徵、排除颱風停駛時段
 # ==========================================
 final_df <- full_grid %>%
   left_join(yb_all, by = c("yb_station", "mrt_station", "date", "hour")) %>%
