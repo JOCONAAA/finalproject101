@@ -66,4 +66,24 @@ print(p2)
 ggsave("outputs/eda_2_station_diff.png", p2, width = 8, height = 4.5, bg = "white")
 
 # ==========================================================
-# Plot 3: Hourly Average Rentals
+# Plot 3: Hourly Average Rentals (No Rain vs. Rain)
+# ==========================================================
+p3_data <- df %>%
+  mutate(weather = ifelse(precip_mm > 0, "Rain", "No Rain")) %>%
+  group_by(weather, hour) %>%
+  summarise(avg_rent = mean(rent_count), .groups = "drop")
+
+p3 <- ggplot(p3_data, aes(x = hour, y = avg_rent, color = weather)) +
+  geom_line(linewidth = 1.1) +
+  scale_x_continuous(breaks = seq(0, 23, 3)) +
+  scale_color_manual(values = c("No Rain" = "#F4A261", "Rain" = "#2A9D8F")) +
+  labs(
+    title = "Hourly Average Rentals: No Rain vs. Rain",
+    x = "Hour of Day",
+    y = "Average Rentals per Hour",
+    color = NULL
+  ) +
+  theme_minimal()
+
+print(p3)
+ggsave("outputs/eda_3_rain_effect.png", p3, width = 8, height = 4, bg = "white")
