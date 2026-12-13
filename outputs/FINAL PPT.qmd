@@ -9,6 +9,7 @@ format:
     slide-number: true
     embed-resources: true
     smaller: true
+    center: true
 ---
 
 # 1. Project Topic & Why It Is Important
