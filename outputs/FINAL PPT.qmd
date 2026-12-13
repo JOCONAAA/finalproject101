@@ -52,7 +52,7 @@ format:
 
 :::: {.columns}
 ::: {.column width="65%"}
-![](outputs/eda_1_hour_holiday.png)
+![](eda_1_hour_holiday.png)
 :::
 ::: {.column width="35%"}
 - **Weekday**: Sharp morning (8–9 AM) and evening (6–7 PM) commute peaks.
@@ -65,7 +65,7 @@ format:
 
 :::: {.columns}
 ::: {.column width="62%"}
-![](outputs/eda_2_station_diff.png)
+![](eda_2_station_diff.png)
 :::
 ::: {.column width="38%"}
 - **Extreme exit disparity**: Even at the same MRT station, hourly rentals vary by **2× to 3×** across exits (e.g., Xinyi Anhe Exit 4 vs. Exit 2).
@@ -77,7 +77,7 @@ format:
 
 :::: {.columns}
 ::: {.column width="62%"}
-![](outputs/eda_3_rain_effect.png)
+![](eda_3_rain_effect.png)
 :::
 ::: {.column width="38%"}
 - **Proportional drop**: Rain cuts evening peak rentals by **42%–45%**, while midnight hours are barely affected.
