@@ -170,7 +170,7 @@ The selected model was retrained using data from June 1 to August 31, then evalu
 | Target | Baseline RMSE | Model RMSE | RMSE Reduction | R² |
 |---|---|---|---|---|
 | Rentals | 16.08 | 6.85 | 57.4% | 0.818 |
-| Returns | 15.51 | 6.49 | 58.1% | 0.825 |
+| Returns | 15.51 | 6.49 | 58.1% | 0.824 |
 
 -   **Baseline**: Always predicts the average count from the training data.
 -   **RMSE Reduction**: Measures how much lower the model's RMSE is compared with the baseline.

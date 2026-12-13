@@ -1,0 +1,16 @@
+/* 讓投影片不要那麼擠：行距、條列間距、表格格子都放寬一點 */
+.reveal .slides section p,
+.reveal .slides section li {
+  line-height: 1.5;
+}
+.reveal .slides section li {
+  margin-bottom: 0.5em;
+}
+.reveal .slides section table {
+  margin-top: 0.8em;
+  margin-bottom: 0.8em;
+}
+.reveal .slides section table th,
+.reveal .slides section table td {
+  padding: 0.45em 0.8em;
+}
