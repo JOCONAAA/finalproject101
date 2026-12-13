@@ -1006,14 +1006,34 @@ Group 2: Joanna, Tammy
 <h1>1. Project Topic &amp; Why It Is Important</h1>
 
 </section>
-<section id="background-commuter-pain-points" class="slide level2">
-<h2>Background &amp; Commuter Pain Points</h2>
+<section id="background-real-world-pain-points" class="slide level2">
+<h2>Background &amp; Real-World Pain Points</h2>
+<ul>
+<li><strong>Everyday frustration in Xinyi &amp; Daan</strong>:
+<ul>
+<li>Commuting to work or heading out for dinner in Xinyi District, commuters often exit the MRT only to find <strong>empty YouBike docks</strong>.</li>
+</ul></li>
+<li><strong>Inefficiency of current operations</strong>:
+<ul>
+<li>Bike rebalancing heavily relies on <strong>late-night restocking</strong> or reactive dispatch after a station is already empty.</li>
+</ul></li>
+<li><strong>Why prediction matters</strong>:
+<ul>
+<li>Forecasting demand <strong>1 hour ahead</strong> enables YouBike operators to restock proactively during peak hours—improving both commuter experience and fleet efficiency.</li>
+</ul></li>
+</ul>
 </section>
 <section id="research-objective-predicting-rentals-returns" class="slide level2">
 <h2>Research Objective: Predicting Rentals &amp; Returns</h2>
-</section>
-<section id="why-not-predict-net-demand-returns-rentals" class="slide level2">
-<h2>Why Not Predict Net Demand (Returns − Rentals)?</h2>
+<ul>
+<li><strong>Goal</strong>: Predict hourly <strong>rentals (<code>rent_count</code>)</strong> and <strong>returns (<code>return_count</code>)</strong> 1 hour in advance across <strong>34 YouBike 2.0 exit stations</strong> near 10 MRT stations.</li>
+<li><strong>Why predict rentals &amp; returns separately (instead of Net Demand)?</strong>
+<ul>
+<li>Rentals and returns are highly correlated (<span class="math inline">\(r = 0.927\)</span>); subtracting them cancels out weather and rush-hour signals.</li>
+<li>Public data lacks real-time dock inventory and truck dispatch logs.</li>
+<li>Operational value: high predicted rentals → <strong>restock bikes</strong>; high predicted returns → <strong>clear docks</strong>.</li>
+</ul></li>
+</ul>
 </section></section>
 <section>
 <section id="data-methods" class="title-slide slide level1 center">
@@ -1022,43 +1042,92 @@ Group 2: Joanna, Tammy
 </section>
 <section id="data-sources-study-scope" class="slide level2">
 <h2>Data Sources &amp; Study Scope</h2>
+<ul>
+<li><strong>Time Period</strong>: June 1 – September 30, 2026 (4 months, 122 days)</li>
+<li><strong>Geographic Scope</strong>: <strong>10 MRT stations</strong> in Xinyi &amp; Daan → <strong>34 individual YouBike exit stations</strong></li>
+<li><strong>Three Integrated Datasets</strong>:
+<ul>
+<li><strong>YouBike 2.0 Swipe Records</strong>: Monthly trip-level rent/return timestamps &amp; stations</li>
+<li><strong>Taipei MRT Hourly OD Data</strong>: Station-level hourly entry &amp; exit ridership</li>
+<li><strong>Open-Meteo Weather API</strong>: Hourly temperature, humidity, precipitation, and wind speed</li>
+</ul></li>
+</ul>
 </section>
 <section id="data-cleaning-feature-engineering" class="slide level2">
 <h2>Data Cleaning &amp; Feature Engineering</h2>
+<ul>
+<li><strong>Batch Aggregation</strong>: Processed millions of raw monthly swipe records into hourly counts per exit station.</li>
+<li><strong>Complete Time Grid</strong>: Built a full <code>34 stations × 122 days × 24 hours</code> grid and zero-filled quiet hours so lag calculations never skip time steps (<strong>97,920</strong> station-hours).</li>
+<li><strong>Typhoon Handling</strong>: Removed <strong>48 hours</strong> of full-system suspension (Typhoon Bavi, Jul 10 07:00 – Jul 12 06:00) and post-typhoon lag buffers to prevent data distortion.</li>
+<li><strong>Key Features</strong>: Hour of day, weekend/national holiday flags, weather variables, and <strong>1–2 hour lagged</strong> usage.</li>
+</ul>
 </section>
-<section id="exploratory-data-analysis-eda-time-holiday-patterns" class="slide level2">
-<h2>Exploratory Data Analysis (EDA): Time &amp; Holiday Patterns</h2>
+<section id="eda-1-time-holiday-patterns" class="slide level2">
+<h2>EDA 1: Time &amp; Holiday Patterns</h2>
+<div class="columns">
+<div class="column" style="width:65%;">
+<p><img role="img" data-src="outputs/eda_1_hour_holiday.png"></p>
+</div><div class="column" style="width:35%;">
+<ul>
+<li><strong>Weekday</strong>: Sharp morning (8–9 AM) and evening (6–7 PM) commute peaks.</li>
+<li><strong>Holiday</strong>: Single afternoon leisure peak.</li>
+<li><strong>Takeaway</strong>: Justifies <code>hour × is_holiday</code> interaction; overlapping curves confirm why separating rentals &amp; returns is necessary.</li>
+</ul>
+</div></div>
 </section>
-<section id="exploratory-data-analysis-eda-station-weather-effects" class="slide level2">
-<h2>Exploratory Data Analysis (EDA): Station &amp; Weather Effects</h2>
+<section id="eda-2-same-mrt-station-different-exits" class="slide level2">
+<h2>EDA 2: Same MRT Station, Different Exits</h2>
+<div class="columns">
+<div class="column" style="width:62%;">
+<p><img role="img" data-src="outputs/eda_2_station_diff.png"></p>
+</div><div class="column" style="width:38%;">
+<ul>
+<li><strong>Extreme exit disparity</strong>: Even at the same MRT station, hourly rentals vary by <strong>2× to 3×</strong> across exits (e.g., Xinyi Anhe Exit 4 vs. Exit 2).</li>
+<li><strong>Takeaway</strong>: Stations cannot be grouped by MRT stop; models need exit-level <code>hour × station</code> interactions.</li>
+</ul>
+</div></div>
 </section>
-<section id="modeling-strategy-time-based-split" class="slide level2">
-<h2>Modeling Strategy &amp; Time-Based Split</h2>
-</section></section>
-<section>
-<section id="results" class="title-slide slide level1 center">
-<h1>3. Results</h1>
-
-</section>
-<section id="validation-results-model-feature-comparison" class="slide level2">
-<h2>Validation Results: Model &amp; Feature Comparison</h2>
-</section>
-<section id="final-model-performance-september-test-set" class="slide level2">
-<h2>Final Model Performance (September Test Set)</h2>
-</section>
-<section id="actual-vs.-predicted-demand-sep-713" class="slide level2">
-<h2>Actual vs. Predicted Demand (Sep 7–13)</h2>
+<section id="eda-3-weather-impact-rain-vs.-no-rain" class="slide level2">
+<h2>EDA 3: Weather Impact (Rain vs. No Rain)</h2>
+<div class="columns">
+<div class="column" style="width:62%;">
+<p><img role="img" data-src="outputs/eda_3_rain_effect.png"></p>
+</div><div class="column" style="width:38%;">
+<ul>
+<li><strong>Proportional drop</strong>: Rain cuts evening peak rentals by <strong>42%–45%</strong>, while midnight hours are barely affected.</li>
+<li><strong>Takeaway</strong>: Weather impacts demand <em>multiplicatively</em> rather than by a fixed number of bikes—pointing directly toward <strong>Poisson regression</strong>.</li>
+</ul>
+</div></div>
 </section></section>
 <section>
 <section id="conclusion" class="title-slide slide level1 center">
 <h1>4. Conclusion</h1>
 
 </section>
-<section id="key-findings-operational-recommendations" class="slide level2">
-<h2>Key Findings &amp; Operational Recommendations</h2>
+<section id="key-findings" class="slide level2">
+<h2>Key Findings</h2>
+<ul>
+<li><strong>High Predictive Accuracy</strong>: Our final <strong>Poisson regression</strong> (Time + Weather + 1–2h Lags) reduces September test RMSE by <strong>57%–58%</strong> compared to the baseline (<span class="math inline">\(R^2 \approx 0.82\)</span>), with an average error (MAE) of only <strong>4.2–4.5 bikes/hour</strong>.</li>
+<li><strong>What Drives Demand</strong>: Station-specific hourly curves, recent 1–2 hour momentum (<code>lag</code>), and rain effects matter most.</li>
+<li><strong>Surprising Insight</strong>: Adding MRT ridership (<code>lag 1h</code>) did not improve accuracy—regular transit flow is already captured by <code>hour × holiday</code> and station lags.</li>
+</ul>
 </section>
-<section id="limitations-future-work" class="slide level2">
-<h2>Limitations &amp; Future Work</h2>
+<section id="operational-recommendations" class="slide level2">
+<h2>Operational Recommendations</h2>
+<ul>
+<li><strong>Shift from Late-Night to Proactive Daytime Rebalancing</strong>:
+<ul>
+<li>Use 1-hour-ahead predictions to dispatch trucks <em>before</em> commute and dinner peaks—solving the “no bikes at Xinyi exits” problem.</li>
+</ul></li>
+<li><strong>Exit-Level Precision</strong>:
+<ul>
+<li>Prioritize high-pressure exits (e.g., Xinyi Anhe Exit 4) instead of treating all exits of an MRT station equally.</li>
+</ul></li>
+<li><strong>Rain-Aware Cost Savings</strong>:
+<ul>
+<li>Integrate hourly weather forecasts to scale down rebalancing frequency by <strong>30%–40%</strong> during rainy evening peaks, avoiding wasted truck trips.</li>
+</ul></li>
+</ul>
 </section></section>
 <section>
 <section id="codes-used-to-run-the-results" class="title-slide slide level1 center">
