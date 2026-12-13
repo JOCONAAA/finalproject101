@@ -1,0 +1,53 @@
+---
+title: "Taipei YouBike 2.0 Hourly Demand Prediction"
+subtitle: "Predicting Rentals & Returns Across 34 MRT Exit Stations"
+author: "Group 2: Joanna, Tammy"
+date: "2026-12-15"
+format:
+  revealjs:
+    theme: simple
+    slide-number: true
+    embed-resources: true
+---
+
+# 1. Project Topic & Why It Is Important
+
+## Background & Commuter Pain Points
+
+## Research Objective: Predicting Rentals & Returns
+
+## Why Not Predict Net Demand (Returns − Rentals)?
+
+# 2. Data & Methods
+
+## Data Sources & Study Scope
+
+## Data Cleaning & Feature Engineering
+
+## Exploratory Data Analysis (EDA): Time & Holiday Patterns
+
+## Exploratory Data Analysis (EDA): Station & Weather Effects
+
+## Modeling Strategy & Time-Based Split
+
+# 3. Results
+
+## Validation Results: Model & Feature Comparison
+
+## Final Model Performance (September Test Set)
+
+## Actual vs. Predicted Demand (Sep 7–13)
+
+# 4. Conclusion
+
+## Key Findings & Operational Recommendations
+
+## Limitations & Future Work
+
+# 5. Codes Used to Run the Results
+
+## Reproducible Pipeline Overview
+
+## Key Code: Data Cleaning (`clean process 1.R`)
+
+## Key Code: Modeling & Evaluation (`02_model.R`, `03_final_test.R`)

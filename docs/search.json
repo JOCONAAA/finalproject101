@@ -5,5 +5,117 @@
     "title": "About",
     "section": "",
     "text": "About this site\n\nTammy Li (Li, Ting-Hsuan)\n\nMajor: Public Finance, NCCU\nHobbies: Traveling, Exploring cafés & restaurants\n\n\n\nJoanna Shieh (Shieh, Yun-Ciao)\n\nMajor: International Business, NCCU\nHobbies: Listening to music"
+  },
+  {
+    "objectID": "outputs/FINAL PPT.html#background-commuter-pain-points",
+    "href": "outputs/FINAL PPT.html#background-commuter-pain-points",
+    "title": "Taipei YouBike 2.0 Hourly Demand Prediction",
+    "section": "Background & Commuter Pain Points",
+    "text": "Background & Commuter Pain Points"
+  },
+  {
+    "objectID": "outputs/FINAL PPT.html#research-objective-predicting-rentals-returns",
+    "href": "outputs/FINAL PPT.html#research-objective-predicting-rentals-returns",
+    "title": "Taipei YouBike 2.0 Hourly Demand Prediction",
+    "section": "Research Objective: Predicting Rentals & Returns",
+    "text": "Research Objective: Predicting Rentals & Returns"
+  },
+  {
+    "objectID": "outputs/FINAL PPT.html#why-not-predict-net-demand-returns-rentals",
+    "href": "outputs/FINAL PPT.html#why-not-predict-net-demand-returns-rentals",
+    "title": "Taipei YouBike 2.0 Hourly Demand Prediction",
+    "section": "Why Not Predict Net Demand (Returns − Rentals)?",
+    "text": "Why Not Predict Net Demand (Returns − Rentals)?"
+  },
+  {
+    "objectID": "outputs/FINAL PPT.html#data-sources-study-scope",
+    "href": "outputs/FINAL PPT.html#data-sources-study-scope",
+    "title": "Taipei YouBike 2.0 Hourly Demand Prediction",
+    "section": "Data Sources & Study Scope",
+    "text": "Data Sources & Study Scope"
+  },
+  {
+    "objectID": "outputs/FINAL PPT.html#data-cleaning-feature-engineering",
+    "href": "outputs/FINAL PPT.html#data-cleaning-feature-engineering",
+    "title": "Taipei YouBike 2.0 Hourly Demand Prediction",
+    "section": "Data Cleaning & Feature Engineering",
+    "text": "Data Cleaning & Feature Engineering"
+  },
+  {
+    "objectID": "outputs/FINAL PPT.html#exploratory-data-analysis-eda-time-holiday-patterns",
+    "href": "outputs/FINAL PPT.html#exploratory-data-analysis-eda-time-holiday-patterns",
+    "title": "Taipei YouBike 2.0 Hourly Demand Prediction",
+    "section": "Exploratory Data Analysis (EDA): Time & Holiday Patterns",
+    "text": "Exploratory Data Analysis (EDA): Time & Holiday Patterns"
+  },
+  {
+    "objectID": "outputs/FINAL PPT.html#exploratory-data-analysis-eda-station-weather-effects",
+    "href": "outputs/FINAL PPT.html#exploratory-data-analysis-eda-station-weather-effects",
+    "title": "Taipei YouBike 2.0 Hourly Demand Prediction",
+    "section": "Exploratory Data Analysis (EDA): Station & Weather Effects",
+    "text": "Exploratory Data Analysis (EDA): Station & Weather Effects"
+  },
+  {
+    "objectID": "outputs/FINAL PPT.html#modeling-strategy-time-based-split",
+    "href": "outputs/FINAL PPT.html#modeling-strategy-time-based-split",
+    "title": "Taipei YouBike 2.0 Hourly Demand Prediction",
+    "section": "Modeling Strategy & Time-Based Split",
+    "text": "Modeling Strategy & Time-Based Split"
+  },
+  {
+    "objectID": "outputs/FINAL PPT.html#validation-results-model-feature-comparison",
+    "href": "outputs/FINAL PPT.html#validation-results-model-feature-comparison",
+    "title": "Taipei YouBike 2.0 Hourly Demand Prediction",
+    "section": "Validation Results: Model & Feature Comparison",
+    "text": "Validation Results: Model & Feature Comparison"
+  },
+  {
+    "objectID": "outputs/FINAL PPT.html#final-model-performance-september-test-set",
+    "href": "outputs/FINAL PPT.html#final-model-performance-september-test-set",
+    "title": "Taipei YouBike 2.0 Hourly Demand Prediction",
+    "section": "Final Model Performance (September Test Set)",
+    "text": "Final Model Performance (September Test Set)"
+  },
+  {
+    "objectID": "outputs/FINAL PPT.html#actual-vs.-predicted-demand-sep-713",
+    "href": "outputs/FINAL PPT.html#actual-vs.-predicted-demand-sep-713",
+    "title": "Taipei YouBike 2.0 Hourly Demand Prediction",
+    "section": "Actual vs. Predicted Demand (Sep 7–13)",
+    "text": "Actual vs. Predicted Demand (Sep 7–13)"
+  },
+  {
+    "objectID": "outputs/FINAL PPT.html#key-findings-operational-recommendations",
+    "href": "outputs/FINAL PPT.html#key-findings-operational-recommendations",
+    "title": "Taipei YouBike 2.0 Hourly Demand Prediction",
+    "section": "Key Findings & Operational Recommendations",
+    "text": "Key Findings & Operational Recommendations"
+  },
+  {
+    "objectID": "outputs/FINAL PPT.html#limitations-future-work",
+    "href": "outputs/FINAL PPT.html#limitations-future-work",
+    "title": "Taipei YouBike 2.0 Hourly Demand Prediction",
+    "section": "Limitations & Future Work",
+    "text": "Limitations & Future Work"
+  },
+  {
+    "objectID": "outputs/FINAL PPT.html#reproducible-pipeline-overview",
+    "href": "outputs/FINAL PPT.html#reproducible-pipeline-overview",
+    "title": "Taipei YouBike 2.0 Hourly Demand Prediction",
+    "section": "Reproducible Pipeline Overview",
+    "text": "Reproducible Pipeline Overview"
+  },
+  {
+    "objectID": "outputs/FINAL PPT.html#key-code-data-cleaning-clean-process-1.r",
+    "href": "outputs/FINAL PPT.html#key-code-data-cleaning-clean-process-1.r",
+    "title": "Taipei YouBike 2.0 Hourly Demand Prediction",
+    "section": "Key Code: Data Cleaning (clean process 1.R)",
+    "text": "Key Code: Data Cleaning (clean process 1.R)"
+  },
+  {
+    "objectID": "outputs/FINAL PPT.html#key-code-modeling-evaluation-02_model.r-03_final_test.r",
+    "href": "outputs/FINAL PPT.html#key-code-modeling-evaluation-02_model.r-03_final_test.r",
+    "title": "Taipei YouBike 2.0 Hourly Demand Prediction",
+    "section": "Key Code: Modeling & Evaluation (02_model.R, 03_final_test.R)",
+    "text": "Key Code: Modeling & Evaluation (02_model.R, 03_final_test.R)"
   }
 ]
