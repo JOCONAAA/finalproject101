@@ -59,7 +59,7 @@ test$pred_return <- predict(fit_return, newdata = test, type = "response")
 
 # ----------------------------------------------------------
 # 第 4 步：最終結果
-#   R² 跟「每次都猜 train 的平均」比，看模型好多少
+#   R² 照 Ch3 講義：1 - RSS/TSS，TSS 用 9 月自己的平均
 # ----------------------------------------------------------
 rmse <- function(y, yhat) sqrt(mean((y - yhat)^2))
 mae  <- function(y, yhat) mean(abs(y - yhat))
@@ -73,8 +73,13 @@ final <- data.frame(
   test_MAE      = c(mae(test$rent_count,    test$pred_rent),
                     mae(test$return_count,  test$pred_return))
 )
-# R² = 1 - RSS/TSS（Ch3 教的），TSS 是每次都猜 train 平均的誤差
-final$R2 <- 1 - (final$test_RMSE / final$baseline_RMSE)^2
+# R² = 1 - RSS/TSS（Ch3 教的）
+# RSS：模型預測的誤差平方加總；TSS：跟 9 月平均比的誤差平方加總
+rss_rent   <- sum((test$rent_count - test$pred_rent)^2)
+tss_rent   <- sum((test$rent_count - mean(test$rent_count))^2)
+rss_return <- sum((test$return_count - test$pred_return)^2)
+tss_return <- sum((test$return_count - mean(test$return_count))^2)
+final$R2 <- c(1 - rss_rent / tss_rent, 1 - rss_return / tss_return)
 
 print(final)
 write_csv(final, "outputs/test_results.csv")
