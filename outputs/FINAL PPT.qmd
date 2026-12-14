@@ -177,8 +177,8 @@ Validation RMSE (Aug 18–31). For reference, a simple baseline that always pred
 -   Poisson performed best across all feature groups, followed by Interaction and Linear Regression.
 -   Weather improved prediction accuracy: Poisson RMSE decreased from 9.88 (G1) to 8.31 (G2).
 -   MRT features provided little additional benefit: RMSE slightly increased from 8.31 (G2) to 8.36 (G3).
--   Lag features brought the largest improvement: RMSE decreased from 8.36 (G3) to 7.10 (G4).
--   Removing MRT after adding Lag features maintained performance: RMSE slightly improved from 7.10 (G4) to 7.08 (G5).
+-   Lag features also brought a large improvement: RMSE decreased from 8.36 (G3) to 7.10 (G4).
+-   Removing MRT after adding Lag features kept about the same performance: 7.10 (G4) vs 7.08 (G5), so we chose the simpler model.
 -   For the selected Poisson G5 model, training RMSE was 6.51 and validation RMSE was 7.08, showing a relatively small performance gap.
 
 ## Final Model & Test Results
@@ -212,7 +212,7 @@ The selected model was retrained using data from June 1 to August 31, then evalu
 
 - **Strong accuracy**: Poisson regression cuts September test RMSE by **57%–58%** ($R^2 \approx 0.82$).
 - **What matters most**: Each exit's hourly pattern, the past 1–2 hours of bike use (`lag`), and weather.
-- **Interesting finding**: Adding MRT ridership did not improve possibly because accuracy—regular commuter flow is already captured by each exit's hourly pattern (`hour × station`).
+- **Interesting finding**: Adding MRT ridership did not improve accuracy, possibly because regular commuter flow is already captured by each exit's hourly pattern (`hour × station`).
 
 ## Suggestions for YouBike Operations
 
