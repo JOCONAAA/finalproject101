@@ -235,14 +235,14 @@
     "href": "outputs/FINAL PPT.html#key-takeaways",
     "title": "Taipei YouBike 2.0 Hourly Demand Prediction",
     "section": "Key Takeaways",
-    "text": "Key Takeaways\n\nStrong accuracy: Poisson regression cuts September test RMSE by 57%–58% (\\(R^2 \\approx 0.82\\)).\nWhat matters most: Each exit’s hourly pattern, the past 1–2 hours of bike use (lag), and rain.\nInteresting finding: Adding MRT ridership did not improve accuracy—regular commuter flow is already captured by each exit’s hourly pattern (hour × station)."
+    "text": "Key Takeaways\n\nStrong accuracy: Poisson regression cuts September test RMSE by 57%–58% (\\(R^2 \\approx 0.82\\)).\nWhat matters most: Each exit’s hourly pattern, the past 1–2 hours of bike use (lag), and weather.\nInteresting finding: Adding MRT ridership did not improve possibly because accuracy—regular commuter flow is already captured by each exit’s hourly pattern (hour × station)."
   },
   {
     "objectID": "outputs/FINAL PPT.html#suggestions-for-youbike-operations",
     "href": "outputs/FINAL PPT.html#suggestions-for-youbike-operations",
     "title": "Taipei YouBike 2.0 Hourly Demand Prediction",
     "section": "Suggestions for YouBike Operations",
-    "text": "Suggestions for YouBike Operations\n\n\n\n\n\n\n\nFocus Area\nHow to Use Our Forecast\n\n\n\n\nDaytime Planning\nUse 1-hour-ahead forecasts as a reference before rush hour and dinner time, not just late at night.\n\n\nKey Exits First\nWatch high-demand exits (e.g., Xinyi Anhe Exit 4) closely instead of treating all exits the same.\n\n\nRainy-Day Adjustments\nPair forecasts with weather reports to expect lower demand on rainy evenings and save truck trips.\n\n\n\n\nNote: Our model predicts hourly bike flow, not empty docks. Real shortage alerts still need live dock data."
+    "text": "Suggestions for YouBike Operations\n\n\n\n\n\n\n\nFocus Area\nHow to Use Our Forecast\n\n\n\n\nDaytime Planning\nUse hourly forecasts as a reference before rush hour and dinner time, not just late at night.\n\n\nKey Exits First\nWatch high-demand exits (e.g., Xinyi Anhe Exit 4) closely instead of treating all exits the same.\n\n\nRainy-Day Adjustments\nPair forecasts with weather reports to expect lower demand on rainy evenings and save truck trips.\n\n\n\n\nNote: Our model predicts hourly bike flow, not empty docks. Real shortage alerts still need live dock data."
   },
   {
     "objectID": "outputs/FINAL PPT.html#limitations-next-steps",
