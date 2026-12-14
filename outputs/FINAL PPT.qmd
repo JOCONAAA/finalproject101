@@ -178,14 +178,14 @@ The selected model was retrained using data from June 1 to August 31, then evalu
 ## Key Takeaways
 
 - **Strong accuracy**: Poisson regression cuts September test RMSE by **57%–58%** ($R^2 \approx 0.82$).
-- **What matters most**: Each exit's hourly pattern, the past 1–2 hours of bike use (`lag`), and rain.
-- **Interesting finding**: Adding MRT ridership did not improve accuracy—regular commuter flow is already captured by each exit's hourly pattern (`hour × station`).
+- **What matters most**: Each exit's hourly pattern, the past 1–2 hours of bike use (`lag`), and weather.
+- **Interesting finding**: Adding MRT ridership did not improve possibly because accuracy—regular commuter flow is already captured by each exit's hourly pattern (`hour × station`).
 
 ## Suggestions for YouBike Operations
 
 | Focus Area | How to Use Our Forecast |
 | :--- | :--- |
-| **Daytime Planning** | Use 1-hour-ahead forecasts as a reference before rush hour and dinner time, not just late at night. |
+| **Daytime Planning** | Use hourly forecasts as a reference before rush hour and dinner time, not just late at night. |
 | **Key Exits First** | Watch high-demand exits (e.g., Xinyi Anhe Exit 4) closely instead of treating all exits the same. |
 | **Rainy-Day Adjustments** | Pair forecasts with weather reports to expect lower demand on rainy evenings and save truck trips. |
 
