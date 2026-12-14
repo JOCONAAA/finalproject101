@@ -202,7 +202,6 @@ full_grid <- station_meta %>%
   mutate(date = list(seq(first_date, as.Date("2026-09-30"), by = "1 day"))) %>%
   ungroup() %>% unnest(date) %>%
   mutate(hour = list(0:23)) %>% unnest(hour)
-
 # 2. Merge YouBike + MRT + Weather, fill quiet hours with 0, remove typhoon 48h
 final_df <- full_grid %>%
   left_join(yb_all, by = c("yb_station", "mrt_station", "date", "hour")) %>%

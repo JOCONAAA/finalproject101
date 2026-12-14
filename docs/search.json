@@ -109,7 +109,7 @@
     "href": "outputs/FINAL PPT.html#key-code-data-cleaning-clean-process-1.r",
     "title": "Taipei YouBike 2.0 Hourly Demand Prediction",
     "section": "Key Code: Data Cleaning (clean process 1.R)",
-    "text": "Key Code: Data Cleaning (clean process 1.R)\n```r # 1. Build complete grid (34 exits x 122 days x 24 hours) so lags never skip full_grid &lt;- station_meta %&gt;% rowwise() %&gt;% mutate(date = list(seq(first_date, as.Date(“2026-09-30”), by = “1 day”))) %&gt;% ungroup() %&gt;% unnest(date) %&gt;% mutate(hour = list(0:23)) %&gt;% unnest(hour)"
+    "text": "Key Code: Data Cleaning (clean process 1.R)\n# 1. Build complete grid (34 exits x 122 days x 24 hours) so lags never skip\nfull_grid &lt;- station_meta %&gt;%\n  rowwise() %&gt;%\n  mutate(date = list(seq(first_date, as.Date(\"2026-09-30\"), by = \"1 day\"))) %&gt;%\n  ungroup() %&gt;% unnest(date) %&gt;%\n  mutate(hour = list(0:23)) %&gt;% unnest(hour)\n# 2. Merge YouBike + MRT + Weather, fill quiet hours with 0, remove typhoon 48h\nfinal_df &lt;- full_grid %&gt;%\n  left_join(yb_all, by = c(\"yb_station\", \"mrt_station\", \"date\", \"hour\")) %&gt;%\n  left_join(mrt_all, by = c(\"mrt_station\", \"date\", \"hour\")) %&gt;%\n  left_join(weather_clean, by = c(\"date\", \"hour\")) %&gt;%\n  mutate(across(c(rent_count, return_count, mrt_entry, mrt_exit), ~ replace_na(.x, 0L))) %&gt;%\n  filter(!is_typhoon)"
   },
   {
     "objectID": "outputs/FINAL PPT.html#key-code-modeling-evaluation-02_model.r-03_final_test.r",
