@@ -18,7 +18,7 @@
     "href": "outputs/FINAL PPT.html#research-objective-predicting-rentals-returns",
     "title": "Taipei YouBike 2.0 Hourly Demand Prediction",
     "section": "Research Objective: Predicting Rentals & Returns",
-    "text": "Research Objective: Predicting Rentals & Returns\n\nGoal: Predict hourly rentals (rent_count) and returns (return_count) 1 hour in advance across 34 YouBike 2.0 exit stations near 10 MRT stations.\nWhy predict rentals & returns separately (instead of Net Demand)?\n\nRentals and returns are highly correlated (\\(r = 0.927\\)); subtracting them cancels out weather and rush-hour signals.\nPublic data lacks real-time dock inventory and truck dispatch logs.\nOperational value: high predicted rentals → restock bikes; high predicted returns → clear docks."
+    "text": "Research Objective: Predicting Rentals & Returns\n\nGoal: Predict hourly rentals (rent_count) and returns (return_count) across 34 YouBike 2.0 exit stations near 10 MRT stations.\nWhy predict rentals & returns separately (instead of Net Demand)?\n\nRentals and returns are highly correlated (\\(r = 0.927\\)); subtracting them cancels out weather and rush-hour signals.\nPublic data lacks real-time dock inventory and truck dispatch logs.\nOperational value: high predicted rentals → restock bikes; high predicted returns → clear docks."
   },
   {
     "objectID": "outputs/FINAL PPT.html#why-not-predict-net-demand-returns-rentals",
@@ -123,7 +123,7 @@
     "href": "outputs/FINAL PPT.html#background-real-world-pain-points",
     "title": "Taipei YouBike 2.0 Hourly Demand Prediction",
     "section": "Background & Real-World Pain Points",
-    "text": "Background & Real-World Pain Points\n\nEveryday frustration in Xinyi & Daan:\n\nCommuting to work or heading out for dinner in Xinyi District, commuters often exit the MRT only to find empty YouBike docks.\n\nInefficiency of current operations:\n\nBike rebalancing heavily relies on late-night restocking or reactive dispatch after a station is already empty.\n\nWhy prediction matters:\n\nForecasting demand 1 hour ahead enables YouBike operators to restock proactively during peak hours—improving both commuter experience and fleet efficiency."
+    "text": "Background & Real-World Pain Points\n\nEveryday frustration in Xinyi & Daan:\n\nCommuting to work or heading out for dinner in Xinyi District, commuters often exit the MRT only to find empty YouBike docks.\n\nInefficiency of current operations:\n\nBike rebalancing heavily relies on late-night restocking or reactive dispatch after a station is already empty.\n\nWhy prediction matters:\n\nForecasting hourly demand enables YouBike operators to restock proactively during peak hours—improving both commuter experience and fleet efficiency."
   },
   {
     "objectID": "outputs/FINAL PPT.html#eda-1-time-holiday-patterns",
@@ -151,14 +151,14 @@
     "href": "outputs/FINAL PPT.html#key-findings",
     "title": "Taipei YouBike 2.0 Hourly Demand Prediction",
     "section": "Key Findings",
-    "text": "Key Findings\n\nHigh Predictive Accuracy: Our final Poisson regression (Time + Weather + 1–2h Lags) reduces September test RMSE by 57%–58% compared to the baseline (\\(R^2 \\approx 0.82\\)), with an average error (MAE) of only 4.2–4.5 bikes/hour.\nWhat Drives Demand: Station-specific hourly curves, recent 1–2 hour momentum (lag), and rain effects matter most.\nSurprising Insight: Adding MRT ridership (lag 1h) did not improve accuracy—regular transit flow is already captured by hour × holiday and station lags."
+    "text": "Key Findings\n\nHigh Predictive Accuracy: Our final Poisson regression (Time + Weather + 1–2h Lags) reduces September test RMSE by 57%–58% compared to the baseline (\\(R^2 \\approx 0.82\\)), with an average error (MAE) of only 4.2–4.5 bikes/hour.\nWhat Drives Demand: Station-specific hourly curves, recent 1–2 hour momentum (lag), and rain effects matter most.\nSurprising Insight: Adding MRT ridership (lag 1h) did not improve accuracy—a possible reason is that regular commuter flow is already captured by each station’s own hourly pattern (hour × station)."
   },
   {
     "objectID": "outputs/FINAL PPT.html#operational-recommendations",
     "href": "outputs/FINAL PPT.html#operational-recommendations",
     "title": "Taipei YouBike 2.0 Hourly Demand Prediction",
     "section": "Operational Recommendations",
-    "text": "Operational Recommendations\n\nShift from Late-Night to Proactive Daytime Rebalancing:\n\nUse 1-hour-ahead predictions to dispatch trucks before commute and dinner peaks—solving the “no bikes at Xinyi exits” problem.\n\nExit-Level Precision:\n\nPrioritize high-pressure exits (e.g., Xinyi Anhe Exit 4) instead of treating all exits of an MRT station equally.\n\nRain-Aware Cost Savings:\n\nIntegrate hourly weather forecasts to scale down rebalancing frequency by 30%–40% during rainy evening peaks, avoiding wasted truck trips."
+    "text": "Operational Recommendations\n\nShift from Late-Night to Proactive Daytime Rebalancing:\n\nUse hourly predictions to dispatch trucks before commute and dinner peaks—solving the “no bikes at Xinyi exits” problem.\n\nExit-Level Precision:\n\nPrioritize high-pressure exits (e.g., Xinyi Anhe Exit 4) instead of treating all exits of an MRT station equally.\n\nRain-Aware Cost Savings:\n\nIntegrate hourly weather forecasts to scale down rebalancing frequency by 30%–40% during rainy evening peaks, avoiding wasted truck trips."
   },
   {
     "objectID": "outputs/FINAL PPT.html#limitations-future-work-1",
@@ -166,5 +166,54 @@
     "title": "Taipei YouBike 2.0 Hourly Demand Prediction",
     "section": "Limitations & Future Work",
     "text": "Limitations & Future Work"
+  },
+  {
+    "objectID": "outputs/FINAL PPT.html#train-validation-test-split",
+    "href": "outputs/FINAL PPT.html#train-validation-test-split",
+    "title": "Taipei YouBike 2.0 Hourly Demand Prediction",
+    "section": "Train / Validation / Test Split",
+    "text": "Train / Validation / Test Split\nWe split the data chronologically to keep the data in time order.\n\n\n\n\n\n\n\n\nDataset\nPeriod\nPurpose\n\n\n\n\nTrain\nJun 1 – Aug 17\nFit the models\n\n\nValidation\nAug 18 – Aug 31\nCompare model types and feature groups\n\n\nTest\nSep 1 – Sep 30\nEvaluate the selected model on data not used during training\n\n\n\n\nThe final model was retrained using Train + Validation data before testing on September data."
+  },
+  {
+    "objectID": "outputs/FINAL PPT.html#three-models",
+    "href": "outputs/FINAL PPT.html#three-models",
+    "title": "Taipei YouBike 2.0 Hourly Demand Prediction",
+    "section": "Three Models",
+    "text": "Three Models\n\n\n\n\n\n\n\n\nModel\nModel specification\nWhat it captures\n\n\n\n\nLinear Regression\nSeparate effects of hour, holiday, and station\nA shared hourly pattern across stations, with differences in demand across stations\n\n\nLinear Regression with Interactions\nAdds hour × station and hour × holiday interactions\nDifferent hourly demand patterns across stations and between weekdays and holidays\n\n\nPoisson Regression\nUses the same interaction structure with a Poisson distribution and log link\nModels non-negative count outcomes"
+  },
+  {
+    "objectID": "outputs/FINAL PPT.html#adding-variables-step-by-step",
+    "href": "outputs/FINAL PPT.html#adding-variables-step-by-step",
+    "title": "Taipei YouBike 2.0 Hourly Demand Prediction",
+    "section": "Adding Variables Step by Step",
+    "text": "Adding Variables Step by Step\n\n\n\n\n\n\n\nGroup\nVariables added\n\n\n\n\nG1 – Time\nHour, holiday status, station\n\n\nG2 – Weather\nG1 + temperature, humidity, precipitation, wind speed\n\n\nG3 – MRT\nG2 + MRT entries and exits from the previous hour\n\n\nG4 – Lag\nG3 + the station’s own rental/return counts from 1 and 2 hours earlier\n\n\nG5 – Without MRT\nG4 − MRT variables\n\n\n\n\nEach model type was trained with each feature group using the training set.\nPerformance was compared on the validation set.\nMetric: RMSE (Root Mean Squared Error) — we selected the model with the lowest validation RMSE."
+  },
+  {
+    "objectID": "outputs/FINAL PPT.html#validation-results-rentals",
+    "href": "outputs/FINAL PPT.html#validation-results-rentals",
+    "title": "Taipei YouBike 2.0 Hourly Demand Prediction",
+    "section": "Validation Results – Rentals",
+    "text": "Validation Results – Rentals\nValidation RMSE (Aug 18–31). For reference, a simple baseline that always predicts the training-set average has an RMSE of approximately 16.2.\n\n\n\n\n\n\n\n\n\n\n\nModel\nG1 Time\nG2 + Weather\nG3 + MRT\nG4 + Lag\nG5 − MRT\n\n\n\n\nLinear\n11.96\n11.30\n11.28\n8.76\n8.77\n\n\nInteraction\n10.16\n9.38\n9.40\n7.53\n7.51\n\n\nPoisson\n9.88\n8.31\n8.36\n7.10\n7.08\n\n\n\n\nReturns show the same pattern (see next slide)."
+  },
+  {
+    "objectID": "outputs/FINAL PPT.html#validation-results-returns",
+    "href": "outputs/FINAL PPT.html#validation-results-returns",
+    "title": "Taipei YouBike 2.0 Hourly Demand Prediction",
+    "section": "Validation Results – Returns",
+    "text": "Validation Results – Returns\nValidation RMSE (Aug 18–31). For reference, a simple baseline that always predicts the training-set average has an RMSE of approximately 15.7.\n\n\n\n\n\n\n\n\n\n\n\nModel\nG1 Time\nG2 + Weather\nG3 + MRT\nG4 + Lag\nG5 − MRT\n\n\n\n\nLinear\n11.46\n10.81\n10.78\n8.16\n8.16\n\n\nInteraction\n9.78\n9.00\n9.01\n7.16\n7.15\n\n\nPoisson\n9.59\n8.00\n8.01\n6.83\n6.81"
+  },
+  {
+    "objectID": "outputs/FINAL PPT.html#key-findings-from-validation",
+    "href": "outputs/FINAL PPT.html#key-findings-from-validation",
+    "title": "Taipei YouBike 2.0 Hourly Demand Prediction",
+    "section": "Key Findings from Validation",
+    "text": "Key Findings from Validation\n\nPoisson performed best across all feature groups, followed by Interaction and Linear Regression.\nWeather improved prediction accuracy: Poisson RMSE decreased from 9.88 (G1) to 8.31 (G2).\nMRT features provided little additional benefit: RMSE slightly increased from 8.31 (G2) to 8.36 (G3).\nLag features brought the largest improvement: RMSE decreased from 8.36 (G3) to 7.10 (G4).\nRemoving MRT after adding Lag features maintained performance: RMSE slightly improved from 7.10 (G4) to 7.08 (G5).\nFor the selected Poisson G5 model, training RMSE was 6.51 and validation RMSE was 7.08, showing a relatively small performance gap."
+  },
+  {
+    "objectID": "outputs/FINAL PPT.html#final-model-test-results",
+    "href": "outputs/FINAL PPT.html#final-model-test-results",
+    "title": "Taipei YouBike 2.0 Hourly Demand Prediction",
+    "section": "Final Model & Test Results",
+    "text": "Final Model & Test Results\nFinal Model: Poisson Regression + Time + Weather + Lag (excluding MRT)\nThe selected model was retrained using data from June 1 to August 31, then evaluated on September data not used during training.\n\n\n\nTarget\nBaseline RMSE\nModel RMSE\nRMSE Reduction\nR²\n\n\n\n\nRentals\n16.08\n6.85\n57.4%\n0.818\n\n\nReturns\n15.51\n6.49\n58.1%\n0.824\n\n\n\n\nBaseline: Always predicts the average count from the training data.\nRMSE Reduction: Measures how much lower the model’s RMSE is compared with the baseline.\nR² = 1 − RSS/TSS, where TSS uses the September average: share of hourly variation in September explained by the model."
   }
 ]
