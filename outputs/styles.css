@@ -14,3 +14,20 @@
 .reveal .slides section table td {
   padding: 0.45em 0.8em;
 }
+
+/* Adding Variables 這頁 */
+.reveal .slides section.add-vars h2 {
+  font-size: 56px;
+}
+/* 整頁往上移一點，上方空白少一點（數字越大越往上） */
+.reveal .slides section.add-vars {
+  transform: translateY(-30px);
+}
+/* 下面三點：行距、間距縮小 */
+.reveal .slides section.add-vars li {
+  line-height: 1.3;
+  margin-bottom: 0.2em;
+}
+.reveal .slides section.add-vars code {
+  font-size: calc(0.875em - 2px);
+}

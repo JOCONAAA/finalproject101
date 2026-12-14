@@ -116,7 +116,7 @@
     "href": "outputs/FINAL PPT.html#key-code-modeling-evaluation-02_model.r-03_final_test.r",
     "title": "Taipei YouBike 2.0 Hourly Demand Prediction",
     "section": "Key Code: Modeling & Evaluation (02_model.R, 03_final_test.R)",
-    "text": "Key Code: Modeling & Evaluation (02_model.R, 03_final_test.R)"
+    "text": "Key Code: Modeling & Evaluation (02_model.R, 03_final_test.R)\nShown with G1 (time only). Returns use the same code with return_count.\n# Linear regression\nlm(rent_count ~ factor(hour) + is_holiday + yb_station,\n   data = train)\n\n# Linear regression with interactions\nlm(rent_count ~ factor(hour) * yb_station + factor(hour) * is_holiday,\n   data = train)\n\n# Poisson regression\nglm(rent_count ~ factor(hour) * yb_station + factor(hour) * is_holiday,\n    data = train, family = poisson)"
   },
   {
     "objectID": "outputs/FINAL PPT.html#background-real-world-pain-points",
@@ -186,7 +186,7 @@
     "href": "outputs/FINAL PPT.html#adding-variables-step-by-step",
     "title": "Taipei YouBike 2.0 Hourly Demand Prediction",
     "section": "Adding Variables Step by Step",
-    "text": "Adding Variables Step by Step\n\n\n\n\n\n\n\nGroup\nVariables added\n\n\n\n\nG1 – Time\nHour, holiday status, station\n\n\nG2 – Weather\nG1 + temperature, humidity, precipitation, wind speed\n\n\nG3 – MRT\nG2 + MRT entries and exits from the previous hour\n\n\nG4 – Lag\nG3 + the station’s own rental/return counts from 1 and 2 hours earlier\n\n\nG5 – Without MRT\nG4 − MRT variables\n\n\n\n\nEach model type was trained with each feature group using the training set.\nPerformance was compared on the validation set.\nMetric: RMSE (Root Mean Squared Error) — we selected the model with the lowest validation RMSE."
+    "text": "Adding Variables Step by Step\n\n\n\n\n\n\n\nGroup\nVariables added\n\n\n\n\nG1 – Time\nHour, holiday status, stationrent_count ~ factor(hour) * yb_station + factor(hour) * is_holiday\n\n\nG2 – Weather\nG1 + temperature, humidity, precipitation, wind speed+ temp_c + rh_pct + precip_mm + wind_kmh\n\n\nG3 – MRT\nG2 + MRT entries and exits from the previous hour+ mrt_entry_lag_1h + mrt_exit_lag_1h\n\n\nG4 – Lag\nG3 + the station’s own rental/return counts from 1 and 2 hours earlier+ rent_lag_1h + rent_lag_2h\n\n\nG5 – Without MRT\nG4 − MRT variables- mrt_entry_lag_1h - mrt_exit_lag_1h"
   },
   {
     "objectID": "outputs/FINAL PPT.html#validation-results-rentals",
@@ -257,5 +257,40 @@
     "title": "Taipei YouBike 2.0 Hourly Demand Prediction",
     "section": "Key Code: Data Cleaning (clean process 1.R)",
     "text": "Key Code: Data Cleaning (clean process 1.R)"
+  },
+  {
+    "objectID": "outputs/FINAL PPT.html#three-models-code",
+    "href": "outputs/FINAL PPT.html#three-models-code",
+    "title": "Taipei YouBike 2.0 Hourly Demand Prediction",
+    "section": "Three Models – Code",
+    "text": "Three Models – Code\nShown with G1 (time only). Returns use the same code with return_count.\n# Linear regression\nlm(rent_count ~ factor(hour) + is_holiday + yb_station,\n   data = train)\n\n# Linear regression with interactions\nlm(rent_count ~ factor(hour) * yb_station + factor(hour) * is_holiday,\n   data = train)\n\n# Poisson regression\nglm(rent_count ~ factor(hour) * yb_station + factor(hour) * is_holiday,\n    data = train, family = poisson)"
+  },
+  {
+    "objectID": "outputs/FINAL PPT.html#adding-variables-code",
+    "href": "outputs/FINAL PPT.html#adding-variables-code",
+    "title": "Taipei YouBike 2.0 Hourly Demand Prediction",
+    "section": "Adding Variables – Code",
+    "text": "Adding Variables – Code\n# G1 – Time\nrent_count ~ factor(hour) * yb_station + factor(hour) * is_holiday\n# G2 – Weather:  G1 + temp_c + rh_pct + precip_mm + wind_kmh\n# G3 – MRT:      G2 + mrt_entry_lag_1h + mrt_exit_lag_1h\n# G4 – Lag:      G3 + rent_lag_1h + rent_lag_2h\n# G5 – No MRT:   G4 - mrt_entry_lag_1h - mrt_exit_lag_1h\n\nEach group was run with all three models."
+  },
+  {
+    "objectID": "outputs/FINAL PPT.html#how-we-compared-models-code",
+    "href": "outputs/FINAL PPT.html#how-we-compared-models-code",
+    "title": "Taipei YouBike 2.0 Hourly Demand Prediction",
+    "section": "How We Compared Models – Code",
+    "text": "How We Compared Models – Code\n# Split by time\ntrain &lt;- df %&gt;% filter(date &lt;  ymd(\"2026-08-18\"))\nval   &lt;- df %&gt;% filter(date &gt;= ymd(\"2026-08-18\"), date &lt; ymd(\"2026-09-01\"))\n\n# RMSE\nrmse &lt;- function(y, yhat) sqrt(mean((y - yhat)^2))\n\n# Baseline: always guess the training average\nrmse(val$rent_count, mean(train$rent_count))\n\n# Poisson: type = \"response\" gives bike counts\npred &lt;- predict(fit, newdata = val, type = \"response\")\nrmse(val$rent_count, pred)\n\nEach model type was trained with each feature group using the training set.\nPerformance was compared on the validation set.\nMetric: RMSE (Root Mean Squared Error) — we selected the model with the lowest validation RMSE."
+  },
+  {
+    "objectID": "outputs/FINAL PPT.html#final-model-test-code",
+    "href": "outputs/FINAL PPT.html#final-model-test-code",
+    "title": "Taipei YouBike 2.0 Hourly Demand Prediction",
+    "section": "Final Model & Test – Code",
+    "text": "Final Model & Test – Code\n# Retrain on Jun 1 – Aug 31, test on September\ntrain &lt;- df %&gt;% filter(date &lt;  ymd(\"2026-09-01\"))\ntest  &lt;- df %&gt;% filter(date &gt;= ymd(\"2026-09-01\"))\n\nfit_rent &lt;- glm(rent_count ~ factor(hour) * yb_station + factor(hour) * is_holiday +\n                  temp_c + rh_pct + precip_mm + wind_kmh +\n                  rent_lag_1h + rent_lag_2h,\n                data = train, family = poisson)\n\nfit_return &lt;- glm(return_count ~ factor(hour) * yb_station + factor(hour) * is_holiday +\n                    temp_c + rh_pct + precip_mm + wind_kmh +\n                    return_lag_1h + return_lag_2h,\n                  data = train, family = poisson)\n\ntest$pred_rent   &lt;- predict(fit_rent,   newdata = test, type = \"response\")\ntest$pred_return &lt;- predict(fit_return, newdata = test, type = \"response\")"
+  },
+  {
+    "objectID": "outputs/FINAL PPT.html#actual-vs-predicted-xinyi-anhe-exit-4-sep-713",
+    "href": "outputs/FINAL PPT.html#actual-vs-predicted-xinyi-anhe-exit-4-sep-713",
+    "title": "Taipei YouBike 2.0 Hourly Demand Prediction",
+    "section": "Actual vs Predicted: Xinyi Anhe Exit 4 (Sep 7–13)",
+    "text": "Actual vs Predicted: Xinyi Anhe Exit 4 (Sep 7–13)\n\n\n\nRed = actual, blue = predicted. The busiest exit in September, one week of test data."
   }
 ]
